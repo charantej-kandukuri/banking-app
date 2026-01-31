@@ -1,0 +1,44 @@
+### Get the curretly signedin user
+GET http://localhost:3001/auth/whoami
+
+### Signout
+POST http://localhost:3001/auth/signout
+
+
+### create a new user - returns user obejct
+
+POST http://localhost:3001/auth/signup
+content-type: application/json
+
+{
+    "email": "test5@test.com",
+    "password": "12345"
+}
+
+### login a user
+POST http://localhost:3001/auth/signin
+content-type: application/json
+
+{
+    "email": "test5@test.com",
+    "password": "12345"
+}
+
+### find a perticular user with a given ID
+GET http://localhost:3001/auth/1
+
+
+### find all users with a given email
+GET http://localhost:3001/auth?email=charan@gmail.com
+
+### update a user with a given id - returns user object
+PATCH http://localhost:3001/auth/5
+content-type: application/json
+
+{
+    "email": "john@gmail.com"
+}
+
+
+### delete a user with a given id - not return user object
+DELETE http://localhost:3001/auth/6
